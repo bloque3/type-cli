@@ -17,19 +17,20 @@ const (
 	screenTyping
 	screenResults
 	screenHistory
+	screenStats
 )
 
 type Model struct {
 	screen         screen
 	previousScreen screen
 	cfg            *config.Config
-	gm            *game.Game
-	result        *game.Result
-	results       []game.Result
-	cursor        int
-	width         int
-	height        int
-	historyScroll int
+	gm             *game.Game
+	result         *game.Result
+	results        []game.Result
+	cursor         int
+	width          int
+	height         int
+	historyScroll  int
 
 	filtering    bool
 	filterText   string

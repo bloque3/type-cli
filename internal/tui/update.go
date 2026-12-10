@@ -48,6 +48,8 @@ func (m Model) handleKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		return m.handleResultKey(msg)
 	case screenHistory:
 		return m.handleHistoryKey(msg)
+	case screenStats:
+		return m.handleStatsKey(msg)
 	}
 	return m, nil
 }

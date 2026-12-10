@@ -5,13 +5,14 @@ import (
 )
 
 var (
-	green     = lipgloss.Color("2")
-	red       = lipgloss.Color("1")
-	subtle    = lipgloss.Color("8")
-	muted     = lipgloss.Color("7")
-	highlight = lipgloss.Color("6")
-	gold      = lipgloss.Color("3")
-	white     = lipgloss.Color("15")
+	green       = lipgloss.Color("2")
+	brightGreen = lipgloss.Color("10")
+	red         = lipgloss.Color("1")
+	subtle      = lipgloss.Color("8")
+	muted       = lipgloss.Color("7")
+	highlight   = lipgloss.Color("6")
+	gold        = lipgloss.Color("3")
+	white       = lipgloss.Color("15")
 )
 
 var (
@@ -29,9 +30,9 @@ var (
 			Padding(0, 1)
 
 	menuSelectedStyle = lipgloss.NewStyle().
-			Bold(true).
-			Foreground(highlight).
-			Padding(0, 1)
+				Bold(true).
+				Foreground(highlight).
+				Padding(0, 1)
 
 	menuValueStyle = lipgloss.NewStyle().
 			Bold(true).
@@ -79,28 +80,28 @@ var (
 			Foreground(gold)
 
 	resultLabelStyle = lipgloss.NewStyle().
-			Foreground(subtle)
+				Foreground(subtle)
 
 	resultValueStyle = lipgloss.NewStyle().
-			Bold(true).
-			Foreground(white)
+				Bold(true).
+				Foreground(white)
 )
 
 var (
 	historyHeaderStyle = lipgloss.NewStyle().
-			Bold(true).
-			Foreground(highlight).
-			Underline(true)
+				Bold(true).
+				Foreground(highlight).
+				Underline(true)
 
 	historyItemStyle = lipgloss.NewStyle().
-			Foreground(white)
+				Foreground(white)
 
 	historySelectedStyle = lipgloss.NewStyle().
-			Foreground(highlight).
-			Bold(true)
+				Foreground(highlight).
+				Bold(true)
 
 	historySummaryStyle = lipgloss.NewStyle().
-			Foreground(subtle)
+				Foreground(subtle)
 )
 
 var (
@@ -113,17 +114,17 @@ var (
 			Foreground(highlight)
 
 	filterInputStyle = lipgloss.NewStyle().
-			Foreground(highlight)
+				Foreground(highlight)
 
 	filterItemStyle = lipgloss.NewStyle().
 			Foreground(white)
 
 	filterSelectedStyle = lipgloss.NewStyle().
-			Bold(true).
-			Foreground(highlight)
+				Bold(true).
+				Foreground(highlight)
 
 	filterNoMatchStyle = lipgloss.NewStyle().
-			Foreground(subtle)
+				Foreground(subtle)
 
 	filterMoreStyle = lipgloss.NewStyle().
 			Foreground(subtle)

@@ -54,6 +54,22 @@ func (m Model) handleMenuKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		}
 		return m, nil
 
+	case "s":
+		// Preserve the language row's type-to-filter behavior.
+		if m.cursor == 2 {
+			m.enterFilter()
+			m.appendFilter('s')
+			return m, nil
+		}
+		m.previousScreen = m.screen
+		m.screen = screenStats
+		var err error
+		m.results, err = hg.Load()
+		if err != nil {
+			m.results = nil
+		}
+		return m, nil
+
 	case " ", "enter":
 		m.startGame()
 		return m, tickCmd()

@@ -69,9 +69,11 @@ func (m Model) viewMenu() string {
 		extraContent = m.renderFilter()
 	}
 
-	helpStr := "[enter/space] start    [↑/↓] navigate    [←/→][h/l] change    [H] history    [q] quit"
-	if m.width < 60 {
-		helpStr = "[enter/space] start  [↑/↓] nav\n[h/l] change  [H] history  [q] quit"
+	helpStr := "[enter/space] start  [↑/↓] navigate  [h/l] change\n[H] history  [s] stats  [q] quit"
+	if m.width < 52 {
+		helpStr = "[enter/space] start  [↑/↓] nav\n[h/l] change  [H] history\n[s] stats  [q] quit"
+	} else if m.width < 60 {
+		helpStr = "[enter/space] start  [↑/↓] nav\n[h/l] change  [H] history  [s] stats  [q] quit"
 	}
 	helpLines := strings.Split(helpStr, "\n")
 	padWidth := max(m.width, 30)

@@ -16,6 +16,8 @@ func (m Model) View() string {
 		content = m.viewResults()
 	case screenHistory:
 		content = m.viewHistory()
+	case screenStats:
+		content = m.viewStats()
 	}
 
 	if m.width > 0 && m.height > 0 {
