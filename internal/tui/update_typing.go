@@ -55,6 +55,7 @@ func (m Model) finishGame() (tea.Model, tea.Cmd) {
 	m.result = &r
 
 	_ = hg.Append(r)
+	m.refreshHistory()
 
 	m.screen = screenResults
 	return m, nil

@@ -10,6 +10,10 @@ import (
 
 func (m Model) viewStats() string {
 	summary := hg.Summarize(m.results)
+	summary.TotalRuns = m.activity.TotalRuns
+	if m.activity.PersonalBestWPM > summary.PersonalBestWPM {
+		summary.PersonalBestWPM = m.activity.PersonalBestWPM
+	}
 	title := titleStyle.Render("Typing Stats")
 
 	labelStyle := lipgloss.NewStyle().Foreground(subtle)
@@ -44,11 +48,11 @@ func (m Model) viewStats() string {
 	}
 
 	calendarTitle := historyHeaderStyle.Render("Activity — last 12 months")
-	calendar := renderActivityCalendar(m.results, time.Now(), m.width)
+	calendar := renderActivityCalendarCounts(m.activity.DailyRuns, time.Now(), m.width)
 	legend := activityCalendarLegend()
 
 	message := ""
-	if len(m.results) == 0 {
+	if m.activity.TotalRuns == 0 {
 		messageText := "Complete a typing test to start your activity calendar"
 		if m.width < 60 {
 			messageText = "Complete a test to start your activity calendar"

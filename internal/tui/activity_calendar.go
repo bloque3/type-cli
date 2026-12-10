@@ -33,9 +33,12 @@ func activityLevel(count int) int {
 }
 
 func renderActivityCalendar(results []game.Result, now time.Time, width int) string {
+	return renderActivityCalendarCounts(activityCounts(results), now, width)
+}
+
+func renderActivityCalendarCounts(counts map[string]int, now time.Time, width int) string {
 	today := dateOnly(now)
 	start := startOfWeek(today).AddDate(0, 0, -7*(activityCalendarWeeks-1))
-	counts := activityCounts(results)
 	monthLabels := activityMonthLabels(start, today)
 
 	// Keep the full year visible on a line when possible, and wrap the weeks

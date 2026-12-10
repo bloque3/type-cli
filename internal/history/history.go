@@ -69,6 +69,15 @@ func Append(result game.Result) error {
 		results = []game.Result{}
 	}
 
+	activity, err := LoadActivity()
+	if err != nil {
+		return err
+	}
+	activity.Add(result)
+	if err := SaveActivity(activity); err != nil {
+		return err
+	}
+
 	if len(results) >= MaxHistoryEntries {
 		results = results[len(results)-MaxHistoryEntries+1:]
 	}

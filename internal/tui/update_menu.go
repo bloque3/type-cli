@@ -4,8 +4,6 @@ import (
 	"unicode"
 
 	tea "github.com/charmbracelet/bubbletea"
-
-	hg "github.com/Camilo-845/type-cli/internal/history"
 )
 
 func (m Model) handleMenuKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
@@ -47,11 +45,7 @@ func (m Model) handleMenuKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		m.previousScreen = m.screen
 		m.screen = screenHistory
 		m.historyScroll = 0
-		var err error
-		m.results, err = hg.Load()
-		if err != nil {
-			m.results = nil
-		}
+		m.refreshHistory()
 		return m, nil
 
 	case "s":
@@ -63,11 +57,7 @@ func (m Model) handleMenuKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		}
 		m.previousScreen = m.screen
 		m.screen = screenStats
-		var err error
-		m.results, err = hg.Load()
-		if err != nil {
-			m.results = nil
-		}
+		m.refreshHistory()
 		return m, nil
 
 	case " ", "enter":

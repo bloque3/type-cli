@@ -27,6 +27,7 @@ type Model struct {
 	gm             *game.Game
 	result         *game.Result
 	results        []game.Result
+	activity       hg.Activity
 	cursor         int
 	width          int
 	height         int
@@ -41,14 +42,35 @@ type Model struct {
 func NewModel() Model {
 	cfg := config.Load()
 	loaded, _ := hg.Load()
+	activity, err := hg.LoadActivity()
+	if err != nil {
+		activity = hg.ActivityFromResults(loaded)
+	}
 
 	return Model{
-		screen:  screenMenu,
-		cfg:     cfg,
-		cursor:  0,
-		width:   80,
-		height:  24,
-		results: loaded,
+		screen:   screenMenu,
+		cfg:      cfg,
+		cursor:   0,
+		width:    80,
+		height:   24,
+		results:  loaded,
+		activity: activity,
+	}
+}
+
+func (m *Model) refreshHistory() {
+	results, err := hg.Load()
+	if err == nil {
+		m.results = results
+	} else {
+		m.results = nil
+	}
+
+	activity, err := hg.LoadActivity()
+	if err == nil {
+		m.activity = activity
+	} else if m.activity.TotalRuns == 0 {
+		m.activity = hg.ActivityFromResults(m.results)
 	}
 }
 

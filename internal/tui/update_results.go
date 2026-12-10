@@ -2,11 +2,7 @@ package tui
 
 import (
 	tea "github.com/charmbracelet/bubbletea"
-
-	hg "github.com/Camilo-845/type-cli/internal/history"
 )
-
-const historyVisibleEntries = 15
 
 func (m Model) handleResultKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	key := msg.String()
@@ -19,21 +15,13 @@ func (m Model) handleResultKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		m.previousScreen = m.screen
 		m.screen = screenHistory
 		m.historyScroll = 0
-		var err error
-		m.results, err = hg.Load()
-		if err != nil {
-			m.results = nil
-		}
+		m.refreshHistory()
 		return m, nil
 
 	case "s":
 		m.previousScreen = m.screen
 		m.screen = screenStats
-		var err error
-		m.results, err = hg.Load()
-		if err != nil {
-			m.results = nil
-		}
+		m.refreshHistory()
 		return m, nil
 
 	case "r", "enter", " ":
@@ -50,13 +38,14 @@ func (m Model) handleResultKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 
 func (m Model) handleHistoryKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	key := msg.String()
+	maxScroll := max(len(m.results)-m.historyPageSize(), 0)
+	m.historyScroll = min(max(m.historyScroll, 0), maxScroll)
 
 	switch key {
 	case "q":
 		return m, tea.Quit
 
 	case "j", "down":
-		maxScroll := max(len(m.results)-historyVisibleEntries, 0)
 		if m.historyScroll < maxScroll {
 			m.historyScroll++
 		}
@@ -66,7 +55,7 @@ func (m Model) handleHistoryKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 			m.historyScroll--
 		}
 
-	case "esc":
+	case "esc", "tab":
 		m.screen = m.previousScreen
 		m.historyScroll = 0
 		return m, nil
