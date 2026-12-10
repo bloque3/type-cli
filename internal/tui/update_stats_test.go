@@ -41,3 +41,22 @@ func TestStatsScreenReturnsToMenu(t *testing.T) {
 		t.Errorf("screen = %v, want menu screen", got)
 	}
 }
+
+func TestStatsShortcutOpensFromResultsAndReturnsThere(t *testing.T) {
+	t.Setenv("HOME", t.TempDir())
+
+	m := Model{screen: screenResults}
+	updated, _ := m.handleResultKey(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune{'s'}})
+	statsModel := updated.(Model)
+	if statsModel.screen != screenStats {
+		t.Fatalf("screen = %v, want stats screen", statsModel.screen)
+	}
+	if statsModel.previousScreen != screenResults {
+		t.Fatalf("previous screen = %v, want results screen", statsModel.previousScreen)
+	}
+
+	updated, _ = statsModel.handleStatsKey(tea.KeyMsg{Type: tea.KeyEscape})
+	if got := updated.(Model).screen; got != screenResults {
+		t.Errorf("screen after leaving stats = %v, want results screen", got)
+	}
+}

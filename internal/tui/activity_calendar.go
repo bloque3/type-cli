@@ -102,7 +102,7 @@ func renderCalendarBlock(
 	for weekday := 0; weekday < daysInWeek; weekday++ {
 		var row strings.Builder
 		if showWeekdays && weekday%2 == 0 {
-			row.WriteString(lipgloss.NewStyle().Foreground(subtle).Render(weekdayNames[weekday]))
+			row.WriteString(lipgloss.NewStyle().Foreground(subtle).Render(weekdayNames[weekday] + " "))
 		} else if showWeekdays {
 			row.WriteString("   ")
 		}
@@ -125,7 +125,11 @@ func renderCalendarBlock(
 }
 
 func activityCell(count int) string {
-	return activityStyle(activityLevel(count)).Render("■")
+	level := activityLevel(count)
+	if level == 0 {
+		return activityStyle(level).Render("·")
+	}
+	return activityStyle(level).Render("■")
 }
 
 func activityStyle(level int) lipgloss.Style {
@@ -147,7 +151,7 @@ func activityMonthLabels(start, today time.Time) map[int]string {
 	labels := make(map[int]string)
 	labels[0] = start.Month().String()[:3]
 
-	for offset := 0; offset < activityCalendarWeeks*7; offset++ {
+	for offset := range activityCalendarWeeks * 7 {
 		date := start.AddDate(0, 0, offset)
 		if date.After(today) {
 			break
@@ -162,7 +166,11 @@ func activityMonthLabels(start, today time.Time) map[int]string {
 func activityCalendarLegend() string {
 	var items []string
 	for level := 0; level <= activityMaxLevel; level++ {
-		items = append(items, activityStyle(level).Render("■"))
+		glyph := "■"
+		if level == 0 {
+			glyph = "·"
+		}
+		items = append(items, activityStyle(level).Render(glyph))
 	}
 	subtleStyle := lipgloss.NewStyle().Foreground(subtle)
 	return subtleStyle.Render("Less ") + strings.Join(items, " ") + subtleStyle.Render(" More")

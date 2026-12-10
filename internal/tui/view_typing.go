@@ -207,7 +207,7 @@ func (m Model) renderProgressArea() string {
 		bar = lipgloss.NewStyle().Foreground(muted).Render(strings.Repeat("▁", barWidth))
 	}
 
-	labelStyled := lipgloss.NewStyle().Foreground(subtle).Render(label)
+	labelStyled := lipgloss.NewStyle().Bold(true).Foreground(white).Render(label)
 
 	return fmt.Sprintf("%s  %s", bar, labelStyled)
 }

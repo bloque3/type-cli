@@ -3,7 +3,7 @@ package tui
 import (
 	tea "github.com/charmbracelet/bubbletea"
 
-	hg 	"github.com/Camilo-845/type-cli/internal/history"
+	hg "github.com/Camilo-845/type-cli/internal/history"
 )
 
 const historyVisibleEntries = 15
@@ -19,6 +19,16 @@ func (m Model) handleResultKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		m.previousScreen = m.screen
 		m.screen = screenHistory
 		m.historyScroll = 0
+		var err error
+		m.results, err = hg.Load()
+		if err != nil {
+			m.results = nil
+		}
+		return m, nil
+
+	case "s":
+		m.previousScreen = m.screen
+		m.screen = screenStats
 		var err error
 		m.results, err = hg.Load()
 		if err != nil {

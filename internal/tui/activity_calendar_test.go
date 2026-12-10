@@ -49,11 +49,12 @@ func TestActivityLevelIncreasesWithDailyRuns(t *testing.T) {
 func TestActivityCellsUseOpacityLevelsAndConsistentGlyph(t *testing.T) {
 	for level := 0; level <= activityMaxLevel; level++ {
 		cell := activityCell(level)
-		if !strings.Contains(cell, "■") {
-			t.Errorf("activityCell(%d) = %q, want ■ glyph", level, cell)
+		want := "■"
+		if level == 0 {
+			want = "·"
 		}
-		if strings.Contains(cell, "·") {
-			t.Errorf("activityCell(%d) = %q, want only ■ glyph", level, cell)
+		if !strings.Contains(cell, want) {
+			t.Errorf("activityCell(%d) = %q, want %s glyph", level, cell, want)
 		}
 	}
 
@@ -74,7 +75,7 @@ func TestActivityCalendarWrapsToFitNarrowWidth(t *testing.T) {
 	if got == "" {
 		t.Fatal("expected a rendered calendar")
 	}
-	if !strings.Contains(ansi.Strip(got), "■ ■") {
+	if !strings.Contains(ansi.Strip(got), "· ·") {
 		t.Error("calendar cells should be separated by spaces")
 	}
 

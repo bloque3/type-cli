@@ -106,7 +106,7 @@ var (
 
 var (
 	topBarStyle = lipgloss.NewStyle().
-			Foreground(subtle).
+			Foreground(muted).
 			MarginBottom(1)
 
 	timerStyle = lipgloss.NewStyle().
